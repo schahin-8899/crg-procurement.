@@ -1,0 +1,72 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font: 'Inter', system-ui, sans-serif;
+  --bg: #ffffff;
+  --bg2: #f7f7f6;
+  --bg3: #f0efed;
+  --border: rgba(0,0,0,0.10);
+  --border2: rgba(0,0,0,0.18);
+  --text: #111110;
+  --text2: #6b6b68;
+  --text3: #a0a09c;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --green-bg: #EAF3DE; --green-text: #27500A;
+  --blue-bg: #E6F1FB;  --blue-text: #0C447C;
+  --amber-bg: #FAEEDA; --amber-text: #633806;
+  --red-bg: #FCEBEB;   --red-text: #A32D2D;
+  --teal-bg: #E1F5EE;  --teal-text: #085041;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a19; --bg2: #222221; --bg3: #2a2a28;
+    --border: rgba(255,255,255,0.10); --border2: rgba(255,255,255,0.18);
+    --text: #e8e8e5; --text2: #9a9a96; --text3: #666663;
+    --green-bg: #1a2e0a; --green-text: #a8d470;
+    --blue-bg: #0a1e35;  --blue-text: #7ab8f5;
+    --amber-bg: #2a1a05; --amber-text: #f5c070;
+    --red-bg: #2a0a0a;   --red-text: #f08080;
+    --teal-bg: #041e14;  --teal-text: #5dcaa5;
+  }
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg3);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+input, select, textarea, button {
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--text);
+}
+
+input[type="text"], input[type="password"], select {
+  background: var(--bg);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-md);
+  padding: 8px 11px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+input[type="text"]:focus, input[type="password"]:focus, select:focus {
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.06);
+}
+
+button { cursor: pointer; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%,80%,100%{opacity:.15} 40%{opacity:1} }
+.spin { animation: spin 0.8s linear infinite; display: inline-block; }
